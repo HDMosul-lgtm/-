@@ -1,0 +1,645 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>منصب ستلايت | نصب وضبط إشارة</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    }
+
+    body {
+      min-height: 100vh;
+      background: linear-gradient(145deg, #0b1a2e 0%, #1b2f44 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+
+    .card {
+      max-width: 560px;
+      width: 100%;
+      background: rgba(255, 255, 255, 0.05);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border-radius: 48px;
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      box-shadow: 0 30px 50px -15px rgba(0, 0, 0, 0.6), inset 0 0 0 1px rgba(255, 255, 255, 0.05);
+      padding: 32px 24px 36px;
+      animation: floatIn 0.8s cubic-bezier(0.2, 0.9, 0.3, 1);
+    }
+
+    @keyframes floatIn {
+      0% { opacity: 0; transform: translateY(40px) scale(0.96); }
+      100% { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+    /* ===== الهيدر والصورة ===== */
+    .profile {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      margin-bottom: 18px;
+    }
+
+    .avatar {
+      width: 120px;
+      height: 120px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 4px solid #00c8ff;
+      box-shadow: 0 0 0 4px rgba(0, 200, 255, 0.2), 0 20px 30px -10px rgba(0, 0, 0, 0.5);
+      transition: transform 0.3s ease;
+      background: #0e1e2f;
+    }
+
+    .avatar:hover {
+      transform: scale(1.03);
+    }
+
+    .name {
+      margin-top: 16px;
+      font-size: 1.9rem;
+      font-weight: 800;
+      color: #ffffff;
+      letter-spacing: -0.5px;
+      text-shadow: 0 4px 20px rgba(0, 200, 255, 0.4);
+      background: linear-gradient(120deg, #ffffff, #a0e9ff);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      text-align: center;
+    }
+
+    .badge {
+      background: #00c8ff22;
+      border: 1px solid #00c8ff66;
+      border-radius: 40px;
+      padding: 6px 18px;
+      font-size: 0.9rem;
+      color: #a0e9ff;
+      margin-top: 10px;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      backdrop-filter: blur(4px);
+      font-weight: 500;
+    }
+
+    /* ===== الرقم ===== */
+    .phone-box {
+      background: rgba(0, 0, 0, 0.3);
+      border-radius: 100px;
+      padding: 12px 24px;
+      margin: 20px 0 14px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 14px;
+      border: 1px solid rgba(0, 200, 255, 0.3);
+      box-shadow: 0 0 20px rgba(0, 200, 255, 0.1);
+      direction: ltr;
+    }
+
+    .phone-box i {
+      color: #00c8ff;
+      font-size: 1.5rem;
+    }
+
+    .phone-number {
+      font-size: 1.8rem;
+      font-weight: 700;
+      color: #ffffff;
+      letter-spacing: 1px;
+      font-family: 'Segoe UI', monospace;
+      text-shadow: 0 0 20px #00c8ff80;
+      direction: ltr;
+      unicode-bidi: embed;
+    }
+
+    /* ===== زر واتساب ===== */
+    .whatsapp-section {
+      margin: 24px 0 16px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .whatsapp-btn {
+      position: relative;
+      background: linear-gradient(135deg, #25D366, #128C7E);
+      border: none;
+      border-radius: 60px;
+      padding: 15px 34px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 14px;
+      color: white;
+      font-size: 1.25rem;
+      font-weight: 700;
+      cursor: pointer;
+      text-decoration: none;
+      box-shadow: 0 15px 30px -8px #1e4b3a, 0 0 0 2px rgba(37, 211, 102, 0.2);
+      transition: all 0.3s cubic-bezier(0.2, 0.9, 0.3, 1.2);
+      overflow: hidden;
+      z-index: 1;
+      width: 100%;
+      max-width: 320px;
+      animation: pulseGlow 2.2s infinite alternate;
+    }
+
+    @keyframes pulseGlow {
+      0% { box-shadow: 0 15px 30px -8px #1e4b3a, 0 0 0 2px rgba(37, 211, 102, 0.2); }
+      100% { box-shadow: 0 20px 40px -5px #25d366a0, 0 0 0 6px rgba(37, 211, 102, 0.1); }
+    }
+
+    .whatsapp-btn i {
+      font-size: 2.1rem;
+      filter: drop-shadow(0 2px 8px rgba(0, 0, 0, 0.3));
+      transition: transform 0.4s ease;
+    }
+
+    .whatsapp-btn:hover i {
+      transform: rotate(15deg) scale(1.1);
+    }
+
+    .whatsapp-btn::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: -100%;
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.3), transparent);
+      transition: left 0.7s ease;
+      z-index: -1;
+    }
+
+    .whatsapp-btn:hover::before {
+      left: 100%;
+    }
+
+    .whatsapp-btn:hover {
+      transform: translateY(-4px) scale(1.02);
+      box-shadow: 0 25px 40px -6px #25d366, 0 0 0 4px rgba(37, 211, 102, 0.2);
+    }
+
+    .whatsapp-btn:active {
+      transform: scale(0.97);
+    }
+
+    /* ===== زر حفظ جهة الاتصال ===== */
+    .save-contact-btn {
+      background: rgba(255, 255, 255, 0.1);
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      border-radius: 50px;
+      padding: 13px 26px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      color: #ffffff;
+      font-size: 1rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      backdrop-filter: blur(4px);
+      width: 100%;
+      max-width: 320px;
+      margin-top: 4px;
+    }
+
+    .save-contact-btn i {
+      color: #00c8ff;
+      font-size: 1.4rem;
+    }
+
+    .save-contact-btn:hover {
+      background: rgba(0, 200, 255, 0.15);
+      border-color: #00c8ff;
+      transform: translateY(-2px);
+      box-shadow: 0 10px 20px -10px #00c8ff;
+    }
+
+    /* ===== الأحياء المشمولة ===== */
+    .areas {
+      background: rgba(0, 0, 0, 0.25);
+      border-radius: 30px;
+      padding: 20px 16px;
+      margin-top: 24px;
+      border: 1px solid rgba(0, 200, 255, 0.15);
+      backdrop-filter: blur(4px);
+    }
+
+    .areas h3 {
+      color: #a0e9ff;
+      font-size: 1.15rem;
+      font-weight: 700;
+      margin-bottom: 14px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      border-bottom: 1px dashed rgba(0, 200, 255, 0.3);
+      padding-bottom: 10px;
+    }
+
+    .areas h3 i {
+      font-size: 1.2rem;
+      color: #00c8ff;
+    }
+
+    .areas-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      justify-content: center;
+    }
+
+    .area-tag {
+      background: rgba(0, 200, 255, 0.1);
+      border: 1px solid rgba(0, 200, 255, 0.25);
+      color: #e0f2fe;
+      padding: 7px 14px;
+      border-radius: 40px;
+      font-size: 0.85rem;
+      font-weight: 500;
+      transition: 0.2s;
+      backdrop-filter: blur(4px);
+    }
+
+    .area-tag:hover {
+      background: #00c8ff30;
+      border-color: #00c8ff;
+      transform: scale(1.03);
+      color: white;
+    }
+
+    .price-highlight {
+      display: inline-block;
+      background: linear-gradient(135deg, #ffb347, #ff8c00);
+      color: #1b1b1b;
+      font-weight: 800;
+      padding: 4px 14px;
+      border-radius: 40px;
+      font-size: 1rem;
+      margin-right: 6px;
+      box-shadow: 0 0 15px #ffb34780;
+    }
+
+    /* ===== قسم المنتجات ===== */
+    .products {
+      margin-top: 24px;
+      background: rgba(0, 0, 0, 0.2);
+      border-radius: 30px;
+      padding: 20px 16px;
+      border: 1px solid rgba(0, 200, 255, 0.1);
+    }
+
+    .products h3 {
+      color: #a0e9ff;
+      font-size: 1.15rem;
+      font-weight: 700;
+      margin-bottom: 16px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      border-bottom: 1px dashed rgba(0, 200, 255, 0.3);
+      padding-bottom: 10px;
+    }
+
+    .products h3 i {
+      color: #00c8ff;
+    }
+
+    .product-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+    }
+
+    .product-item {
+      background: rgba(255, 255, 255, 0.05);
+      border-radius: 18px;
+      padding: 10px 8px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      transition: 0.25s;
+    }
+
+    .product-item:hover {
+      background: rgba(0, 200, 255, 0.08);
+      border-color: rgba(0, 200, 255, 0.3);
+      transform: translateY(-3px);
+    }
+
+    .product-item img {
+      width: 100%;
+      max-width: 90px;
+      height: 70px;
+      object-fit: contain;
+      border-radius: 12px;
+      margin-bottom: 6px;
+      background: #0e1e2f;
+    }
+
+    .product-name {
+      font-size: 0.8rem;
+      color: #cbd5e1;
+      font-weight: 500;
+      line-height: 1.3;
+    }
+
+    .product-price {
+      font-size: 0.9rem;
+      font-weight: 700;
+      color: #ffb347;
+      margin-top: 4px;
+      text-shadow: 0 0 10px #ffb34760;
+    }
+
+    .product-note {
+      font-size: 0.7rem;
+      color: #8a9eb0;
+    }
+
+    /* ===== تذييل ===== */
+    .footer-note {
+      text-align: center;
+      margin-top: 20px;
+      font-size: 0.75rem;
+      color: #8a9eb0;
+    }
+
+    /* استجابة الجوال */
+    @media (max-width: 480px) {
+      .card {
+        padding: 24px 14px 28px;
+        border-radius: 36px;
+      }
+      .avatar {
+        width: 100px;
+        height: 100px;
+      }
+      .name {
+        font-size: 1.6rem;
+      }
+      .phone-number {
+        font-size: 1.5rem;
+      }
+      .whatsapp-btn {
+        padding: 14px 22px;
+        font-size: 1.1rem;
+      }
+      .whatsapp-btn i {
+        font-size: 1.9rem;
+      }
+      .product-grid {
+        gap: 8px;
+      }
+      .product-item img {
+        max-width: 70px;
+        height: 55px;
+      }
+      .product-name {
+        font-size: 0.7rem;
+      }
+    }
+  </style>
+</head>
+<body>
+
+<div class="card">
+
+  <!-- الصورة والاسم -->
+  <div class="profile">
+    <img 
+      src="https://i.ibb.co/mFNmPjYz/IMG-20260526-015618-627.jpg" 
+      alt="منصب ستلايت" 
+      class="avatar"
+      onerror="this.src='https://via.placeholder.com/120/0b1a2e/00c8ff?text=منصب+ستلايت'"
+    >
+    <div class="name">منصب ستلايت</div>
+    <div class="badge">
+      <i class="fas fa-satellite-dish"></i> نصب وضبط إشارة
+    </div>
+  </div>
+
+  <!-- رقم الهاتف -->
+  <div class="phone-box">
+    <i class="fas fa-phone-alt"></i>
+    <span class="phone-number">07766780579</span>
+  </div>
+
+  <!-- زر واتساب + حفظ جهة الاتصال -->
+  <div class="whatsapp-section">
+    <a 
+      href="#" 
+      target="_blank" 
+      class="whatsapp-btn"
+      id="whatsappBtn"
+    >
+      <i class="fab fa-whatsapp"></i>
+      تواصل عبر واتساب
+    </a>
+
+    <button 
+      class="save-contact-btn" 
+      id="saveContactBtn"
+    >
+      <i class="fas fa-user-plus"></i>
+      حفظ جهة الاتصال (منصب ستلايت)
+    </button>
+  </div>
+
+  <!-- الأحياء المشمولة -->
+  <div class="areas">
+    <h3>
+      <i class="fas fa-map-pin"></i> 
+      الأحياء المشمولة 
+      <span class="price-highlight">5,000 د.ع</span>
+    </h3>
+    <div class="areas-grid">
+      <span class="area-tag">حي سومر</span>
+      <span class="area-tag">حي الميثاق</span>
+      <span class="area-tag">حي الوحدة</span>
+      <span class="area-tag">حي الانتصار</span>
+      <span class="area-tag">يارمجة الشرقية</span>
+      <span class="area-tag">حي الصحة</span>
+      <span class="area-tag">حي السلام</span>
+      <span class="area-tag">المزارع</span>
+      <span class="area-tag">حي الشيماء</span>
+      <span class="area-tag">جميعة حمورابي</span>
+    </div>
+    <div style="text-align: center; margin-top: 12px; font-size: 0.8rem; color: #a0e9ff; opacity: 0.8;">
+      <i class="fas fa-check-circle" style="margin-left: 6px;"></i> نصب وضبط إشارة فقط — 5,000 دينار
+    </div>
+  </div>
+
+  <!-- المنتجات -->
+  <div class="products">
+    <h3>
+      <i class="fas fa-box-open"></i> 
+      تتوفر جميع ملحقات الستلايت بأسعار مناسبة
+    </h3>
+    <div class="product-grid">
+      <!-- طبق ستلايت 85 -->
+      <div class="product-item">
+        <img src="https://i.ibb.co/gZH1NqGp/file-00000000bba4820a8f4080548cbad564.png" alt="طبق ستلايت 85">
+        <span class="product-name">طبق ستلايت 85</span>
+        <span class="product-price">17,000 د.ع</span>
+        <span class="product-note">وزن ثقيل</span>
+      </div>
+      <!-- لاقط ليزري برتقالي -->
+      <div class="product-item">
+        <img src="https://i.ibb.co/bjLw8mr0/file-000000003d18820aa76be89a4e07d849.png" alt="لاقط ليزري برتقالي">
+        <span class="product-name">لاقط ليزري برتقالي</span>
+        <span class="product-price">7,000 د.ع</span>
+        <span class="product-note">أصلي</span>
+      </div>
+      <!-- رسيفر دش -->
+      <div class="product-item">
+        <img src="https://i.ibb.co/4npGBJr9/file-000000009284820aba0033c81af1e09b.png" alt="رسيفر دش">
+        <span class="product-name">رسيفر دش</span>
+        <span class="product-price">16,000 د.ع</span>
+        <span class="product-note">مبرمج عربي</span>
+      </div>
+      <!-- أولمبي -->
+      <div class="product-item">
+        <img src="https://i.ibb.co/r2J0Jmm8/file-0000000026b08210ae1b915f60b95919.png" alt="أولمبي">
+        <span class="product-name">أولمبي</span>
+        <span class="product-price">حسب الطلب</span>
+        <span class="product-note">متوفر</span>
+      </div>
+      <!-- قاعدة شاشة -->
+      <div class="product-item">
+        <img src="https://i.ibb.co/HfwFwsw3/file-000000005fa88210b28e824f47de6973.png" alt="قاعدة شاشة">
+        <span class="product-name">قاعدة شاشة</span>
+        <span class="product-price">حسب الطلب</span>
+        <span class="product-note">متوفرة</span>
+      </div>
+      <!-- باقي المنتجات (اختياري) -->
+      <div class="product-item" style="justify-content: center; opacity: 0.7;">
+        <span style="font-size: 2rem; color: #00c8ff;">+</span>
+        <span class="product-name">المزيد من الملحقات</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="footer-note">
+    ⚡ سرعة في التنفيذ · جودة عالية · خدمة موثوقة
+  </div>
+</div>
+
+<script>
+  (function() {
+    // ===== دوال مساعدة لتنسيق التاريخ والوقت =====
+    function getArabicDateTime() {
+      const now = new Date();
+      
+      // الخيارات العربية
+      const dateOptions = { 
+        weekday: 'long', 
+        year: 'numeric', 
+        month: 'long', 
+        day: 'numeric' 
+      };
+      
+      const timeOptions = { 
+        hour: '2-digit', 
+        minute: '2-digit',
+        hour12: true 
+      };
+      
+      // استخدام 'ar-IQ' للعراق أو 'ar' للعربية العامة
+      const dateStr = now.toLocaleDateString('ar-IQ', dateOptions);
+      const timeStr = now.toLocaleTimeString('ar-IQ', timeOptions);
+      
+      return {
+        date: dateStr,
+        time: timeStr
+      };
+    }
+
+    // ===== إنشاء رابط واتساب مع الرسالة =====
+    const phoneNumber = '9647766780579'; // مع كود العراق
+    const whatsappBtn = document.getElementById('whatsappBtn');
+    
+    function updateWhatsAppLink() {
+      const { date, time } = getArabicDateTime();
+      
+      // رسالة واتساب مع التاريخ والوقت
+      const message = `السلام عليكم ورحمة الله وبركاته\n\n` +
+                      `📅 التاريخ: ${date}\n` +
+                      `⏰ الوقت: ${time}\n\n` +
+                      `أرغب بالاستفسار عن خدماتكم (نصب وضبط إشارة / ملحقات الستلايت).`;
+      
+      const encodedMessage = encodeURIComponent(message);
+      const whatsappURL = `https://wa.me/${phoneNumber}?text=${encodedMessage}`;
+      
+      whatsappBtn.setAttribute('href', whatsappURL);
+    }
+
+    // تحديث الرابط عند تحميل الصفحة
+    updateWhatsAppLink();
+
+    // إضافة تأثير بصري عند الضغط على واتساب
+    whatsappBtn.addEventListener('click', function(e) {
+      this.style.transform = 'scale(0.94)';
+      setTimeout(() => {
+        this.style.transform = '';
+      }, 150);
+    });
+
+    // ===== حفظ جهة الاتصال =====
+    const saveContactBtn = document.getElementById('saveContactBtn');
+
+    function saveContact() {
+      const vcard = [
+        'BEGIN:VCARD',
+        'VERSION:3.0',
+        'N:;منصب ستلايت;;;',
+        'FN:منصب ستلايت',
+        'TEL;TYPE=CELL,VOICE:+9647766780579',
+        'TEL;TYPE=WORK,VOICE:07766780579',
+        'NOTE:نصب وضبط إشارة - 5,000 دينار',
+        'END:VCARD'
+      ].join('\r\n');
+
+      const blob = new Blob([vcard], { type: 'text/vcard;charset=utf-8' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = 'منصب_ستلايت.vcf';
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+
+      saveContactBtn.innerHTML = '<i class="fas fa-check-circle" style="color:#25D366;"></i> تم تنزيل الملف، افتحه للحفظ';
+      saveContactBtn.style.borderColor = '#25D366';
+      saveContactBtn.style.background = 'rgba(37, 211, 102, 0.15)';
+
+      setTimeout(() => {
+        saveContactBtn.innerHTML = '<i class="fas fa-user-plus"></i> حفظ جهة الاتصال (منصب ستلايت)';
+        saveContactBtn.style.borderColor = 'rgba(255, 255, 255, 0.25)';
+        saveContactBtn.style.background = 'rgba(255, 255, 255, 0.1)';
+      }, 4000);
+    }
+
+    saveContactBtn.addEventListener('click', saveContact);
+  })();
+</script>
+
+</body>
+</html>
