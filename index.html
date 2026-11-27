@@ -4,282 +4,283 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#071321">
+<meta name="theme-color" content="#081827">
 <title>HDMosul | خدمات الستلايت</title>
 
 <style>
 @import url('https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800;900&display=swap');
 
 :root{
-  --bg:#071321;
-  --panel:#10243a;
-  --gold:#e9b957;
-  --cyan:#27d9ef;
-  --white:#f4f7fb;
-  --muted:#9aafc3;
+--bg:#081827;
+--panel:#10283d;
+--gold:#e9bd68;
+--cyan:#39d5e9;
+--white:#f5f8fc;
+--muted:#a5b7c7;
 }
 
-*{box-sizing:border-box;margin:0;padding:0}
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+-webkit-tap-highlight-color:transparent;
+}
 
 body{
-  font-family:'Cairo',Tahoma,sans-serif;
-  background:
-  radial-gradient(circle at 50% 0%,#183a55 0%,transparent 45%),
-  linear-gradient(145deg,#050d18,#0b1d30 65%,#102a40);
-  color:var(--white);
-  min-height:100vh;
-  padding:18px 12px 30px;
+font-family:'Cairo',Tahoma,sans-serif;
+background:
+radial-gradient(ellipse at top,#173d56 0%,transparent 55%),
+linear-gradient(150deg,#06121e,#0b2033);
+color:var(--white);
+min-height:100vh;
+padding:15px 12px 30px;
 }
 
-.container{max-width:490px;margin:auto}
+.container{
+max-width:490px;
+margin:auto;
+}
 
-/* HEADER */
+/* الصورة الرئيسية */
+.cover{
+width:100%;
+height:auto;
+display:block;
+object-fit:contain;
+border-radius:20px;
+border:1px solid #e9bd6845;
+box-shadow:0 12px 30px #0005;
+margin-bottom:18px;
+background:#10283d;
+}
+
+/* الهوية */
 .hero{
-  position:relative;
-  overflow:hidden;
-  text-align:center;
-  padding:30px 18px 25px;
-  border:1px solid #d8ae5938;
-  border-radius:28px;
-  background:linear-gradient(145deg,#142e47,#091827);
-  box-shadow:0 18px 45px #0006;
-}
-
-.hero:before{
-  content:"";
-  position:absolute;
-  width:210px;height:210px;
-  border:1px solid #e9b95725;
-  border-radius:50%;
-  top:-130px;right:-80px;
-  box-shadow:0 0 0 25px #e9b95708,
-             0 0 0 50px #e9b95705;
+text-align:center;
+padding:22px 15px;
+border-radius:24px;
+background:linear-gradient(145deg,#16344c,#0b1b2b);
+border:1px solid #ffffff15;
+box-shadow:0 12px 30px #0004;
 }
 
 .logo{
-  width:85px;height:85px;
-  margin:auto;
-  display:grid;
-  place-items:center;
-  border-radius:24px;
-  border:1px solid #e9b95780;
-  background:linear-gradient(145deg,#263e51,#091522);
-  color:var(--gold);
-  font-size:21px;
-  font-weight:900;
-  letter-spacing:-1px;
-  box-shadow:0 0 25px #e9b95718;
-  position:relative;
+width:73px;
+height:73px;
+margin:auto;
+display:grid;
+place-items:center;
+border-radius:21px;
+border:1px solid #e9bd6880;
+background:linear-gradient(145deg,#27435a,#091827);
+font-size:20px;
+font-weight:900;
+color:var(--gold);
+box-shadow:0 0 25px #e9bd6815;
 }
 
-.logo span{color:#fff}
+.logo span{color:white}
 
 .hero h1{
-  font-size:27px;
-  font-weight:900;
-  margin-top:13px;
+font-size:27px;
+font-weight:900;
+margin-top:10px;
 }
 
 .hero h1 b{color:var(--gold)}
 
 .hero p{
-  color:var(--muted);
-  font-size:12px;
-  margin-top:3px;
+color:var(--muted);
+font-size:12px;
+margin-top:3px;
 }
 
 .status{
-  display:inline-flex;
-  align-items:center;
-  gap:7px;
-  border:1px solid #27d9ef40;
-  background:#27d9ef12;
-  color:#75eafa;
-  padding:5px 15px;
-  border-radius:30px;
-  font-size:11px;
-  margin-top:13px;
+display:inline-block;
+margin-top:12px;
+padding:5px 15px;
+border-radius:30px;
+background:#27d9ef12;
+border:1px solid #27d9ef45;
+color:#7de9f5;
+font-size:11px;
 }
 
-/* PHONE */
-.phone{
-  display:flex;
-  align-items:center;
-  justify-content:center;
-  gap:12px;
-  margin:16px 0;
-  padding:15px;
-  background:#10243a;
-  border:1px solid #27d9ef35;
-  border-radius:17px;
+/* التواصل */
+.buttons{
+display:grid;
+gap:11px;
+margin-top:17px;
 }
-
-.phone-icon{font-size:23px;color:var(--cyan)}
-.phone strong{
-  font-size:23px;
-  letter-spacing:1px;
-  direction:ltr;
-}
-
-/* BUTTONS */
-.buttons{display:grid;gap:10px}
 
 .btn{
-  text-decoration:none;
-  display:flex;
-  align-items:center;
-  justify-content:center;
-  gap:10px;
-  padding:13px;
-  border-radius:15px;
-  font-size:14px;
-  font-weight:800;
-  transition:.2s;
+display:flex;
+align-items:center;
+justify-content:center;
+gap:11px;
+padding:14px;
+border-radius:15px;
+font-size:14px;
+font-weight:800;
+text-decoration:none;
+color:white;
+transition:.2s;
 }
 
 .btn:active{transform:scale(.97)}
-.whatsapp{background:#19bd69;color:white}
-.telegram{background:#229ed9;color:white}
-.call{
-  background:linear-gradient(100deg,#137eaa,#16c9d9);
-  color:white;
+
+.btn span{font-size:21px}
+
+.whatsapp{
+background:linear-gradient(110deg,#20c879,#119b64);
+box-shadow:0 5px 15px #20c87925;
 }
 
-.btn .symbol{font-size:20px}
+.telegram{
+background:linear-gradient(110deg,#35b8ed,#1886c0);
+box-shadow:0 5px 15px #1886c025;
+}
 
-/* SECTIONS */
+.call{
+background:linear-gradient(110deg,#17b9d1,#087eac);
+box-shadow:0 5px 15px #087eac25;
+}
+
+/* الأقسام */
 .section{
-  margin-top:20px;
-  padding:17px 14px;
-  background:linear-gradient(145deg,#10243a,#0b1b2c);
-  border:1px solid #ffffff12;
-  border-radius:23px;
-  box-shadow:0 10px 25px #0003;
+margin-top:20px;
+padding:17px 14px;
+border-radius:21px;
+background:linear-gradient(145deg,#122b40,#0c1e2f);
+border:1px solid #ffffff12;
+box-shadow:0 8px 24px #0003;
 }
 
 .section-head{
-  display:flex;
-  align-items:center;
-  gap:9px;
-  margin-bottom:15px;
-  padding-bottom:12px;
-  border-bottom:1px solid #ffffff15;
+display:flex;
+align-items:center;
+gap:10px;
+margin-bottom:15px;
+padding-bottom:12px;
+border-bottom:1px solid #ffffff12;
 }
 
 .section-icon{
-  width:37px;height:37px;
-  display:grid;
-  place-items:center;
-  border-radius:12px;
-  background:#27d9ef15;
-  font-size:19px;
+width:39px;
+height:39px;
+display:grid;
+place-items:center;
+background:#27d9ef12;
+border:1px solid #27d9ef20;
+border-radius:13px;
+font-size:19px;
 }
 
 .section-head h2{
-  font-size:15px;
-  font-weight:800;
+font-size:14px;
+font-weight:800;
 }
 
 .price{
-  margin-right:auto;
-  color:#111;
-  background:linear-gradient(120deg,#f6d88c,#dba63c);
-  border-radius:9px;
-  padding:5px 10px;
-  font-size:12px;
-  font-weight:900;
-  white-space:nowrap;
+margin-right:auto;
+padding:5px 10px;
+background:linear-gradient(120deg,#f6d88c,#dba63c);
+color:#17202a;
+border-radius:9px;
+font-size:11px;
+font-weight:900;
+white-space:nowrap;
 }
 
-/* AREAS */
+/* الأحياء */
 .areas{
-  display:flex;
-  flex-wrap:wrap;
-  gap:8px;
-  justify-content:center;
+display:flex;
+flex-wrap:wrap;
+gap:8px;
+justify-content:center;
 }
 
 .area{
-  background:#1a354e;
-  border:1px solid #27d9ef28;
-  color:#e0f5ff;
-  padding:7px 12px;
-  border-radius:10px;
-  font-size:11px;
-  font-weight:600;
+padding:7px 11px;
+border-radius:10px;
+background:#19374e;
+border:1px solid #39d5e925;
+color:#e6f6ff;
+font-size:11px;
+font-weight:600;
 }
 
 .note{
-  text-align:center;
-  margin-top:14px;
-  color:#a9c3d8;
-  font-size:11px;
+text-align:center;
+font-size:11px;
+color:#a8c4d8;
+margin-top:14px;
 }
 
-/* PRODUCTS */
+/* المنتجات */
 .products{
-  display:grid;
-  grid-template-columns:repeat(2,minmax(0,1fr));
-  gap:11px;
+display:grid;
+grid-template-columns:repeat(2,minmax(0,1fr));
+gap:11px;
 }
 
 .product{
-  overflow:hidden;
-  text-align:center;
-  padding:10px;
-  background:linear-gradient(150deg,#172e44,#0a1928);
-  border:1px solid #ffffff12;
-  border-radius:17px;
-  transition:.2s;
+background:linear-gradient(150deg,#19344a,#0a1a29);
+border:1px solid #ffffff12;
+border-radius:16px;
+padding:10px;
+text-align:center;
+overflow:hidden;
 }
 
-.product:active{transform:scale(.97)}
-
 .product img{
-  width:100%;
-  height:105px;
-  object-fit:contain;
-  background:#091725;
-  border-radius:12px;
-  padding:5px;
-  margin-bottom:9px;
+width:100%;
+height:105px;
+object-fit:contain;
+background:#091827;
+border-radius:11px;
+padding:5px;
+display:block;
+margin-bottom:9px;
 }
 
 .product-name{
-  display:block;
-  font-size:13px;
-  font-weight:800;
+display:block;
+font-size:12px;
+font-weight:800;
 }
 
 .product-price{
-  display:block;
-  color:var(--gold);
-  font-size:14px;
-  font-weight:900;
-  margin-top:3px;
+display:block;
+font-size:14px;
+font-weight:900;
+color:var(--gold);
+margin-top:4px;
 }
 
 .product-note{
-  display:block;
-  color:#91a9bd;
-  font-size:10px;
-  margin-top:2px;
+display:block;
+font-size:10px;
+color:#9aafc1;
+margin-top:2px;
 }
 
+/* الفوتر */
 .footer{
-  text-align:center;
-  margin-top:23px;
-  color:#8da5b8;
-  font-size:11px;
+text-align:center;
+padding:22px 5px 5px;
+font-size:11px;
+color:#91a9bc;
+line-height:2;
 }
 
 .footer b{color:var(--gold)}
 
 @media(max-width:360px){
-  .hero h1{font-size:23px}
-  .phone strong{font-size:20px}
-  .product img{height:85px}
-  .area{font-size:10px}
+.hero h1{font-size:23px}
+.product img{height:85px}
+.area{font-size:10px;padding:6px 9px}
+.btn{font-size:13px}
 }
 </style>
 </head>
@@ -287,123 +288,130 @@ body{
 <body>
 <div class="container">
 
+<!-- الصورة الجديدة -->
+<img
+class="cover"
+src="https://i.ibb.co/99PNqXNr/IMG-20260718-114558-430.jpg"
+alt="HDMosul"
+>
+
+<!-- الهوية -->
 <header class="hero">
-  <div class="logo">HD<span>Mosul</span></div>
-  <h1><b>HD</b>Mosul</h1>
-  <p>خدمات الستلايت والنصب والبرمجة</p>
-  <div class="status">● متوفرون لخدمتكم</div>
+<div class="logo">HD<span>Mosul</span></div>
+<h1><b>HD</b>Mosul</h1>
+<p>خدمات الستلايت والنصب والبرمجة</p>
+<div class="status">● متوفرون لخدمتكم</div>
 </header>
 
-<div class="phone">
-  <span class="phone-icon">☎</span>
-  <strong>07766780579</strong>
-</div>
-
+<!-- أزرار التواصل -->
 <div class="buttons">
-  <a href="#" id="waBtn" class="btn whatsapp">
-    <span class="symbol">◉</span>
-    تواصل عبر واتساب
-  </a>
 
-  <a href="https://t.me/HDMosul" target="_blank"
-     class="btn telegram">
-    <span class="symbol">➤</span>
-    تواصل عبر تلغرام
-  </a>
+<a href="#" id="waBtn" class="btn whatsapp">
+<span>◉</span>
+تواصل عبر واتساب
+</a>
 
-  <a href="tel:07766780579" class="btn call">
-    <span class="symbol">☎</span>
-    اتصال مباشر
-  </a>
+<a href="https://t.me/HDMosul" target="_blank"
+class="btn telegram">
+<span>➤</span>
+تواصل عبر تلغرام
+</a>
+
+<a href="tel:07766780579" class="btn call">
+<span>☎</span>
+اتصل الآن
+</a>
+
 </div>
 
-<!-- AREAS -->
+<!-- الأحياء -->
 <section class="section">
-  <div class="section-head">
-    <div class="section-icon">📍</div>
-    <h2>الأحياء المشمولة بالخدمة</h2>
-    <span class="price">5,000 د.ع</span>
-  </div>
 
-  <div class="areas">
-    <span class="area">حي سومر</span>
-    <span class="area">حي الميثاق</span>
-    <span class="area">حي الوحدة</span>
-    <span class="area">حي الانتصار</span>
-    <span class="area">يارمجة الشرقية</span>
-    <span class="area">حي الصحة</span>
-    <span class="area">حي السلام</span>
-    <span class="area">المزارع</span>
-    <span class="area">حي الشيماء</span>
-    <span class="area">جمعية حمورابي</span>
-  </div>
+<div class="section-head">
+<div class="section-icon">📍</div>
+<h2>الأحياء المشمولة بالخدمة</h2>
+<span class="price">5,000 د.ع</span>
+</div>
 
-  <p class="note">
-    ✓ نصب وضبط إشارة فقط — 5,000 دينار
-  </p>
+<div class="areas">
+<span class="area">حي سومر</span>
+<span class="area">حي الميثاق</span>
+<span class="area">حي الوحدة</span>
+<span class="area">حي الانتصار</span>
+<span class="area">يارمجة الشرقية</span>
+<span class="area">حي الصحة</span>
+<span class="area">حي السلام</span>
+<span class="area">المزارع</span>
+<span class="area">حي الشيماء</span>
+<span class="area">جمعية حمورابي</span>
+</div>
+
+<p class="note">
+✓ نصب وضبط إشارة فقط — 5,000 دينار
+</p>
+
 </section>
 
-<!-- PRODUCTS -->
+<!-- الملحقات -->
 <section class="section">
-  <div class="section-head">
-    <div class="section-icon">📡</div>
-    <h2>ملحقات الستلايت</h2>
-  </div>
 
-  <div class="products">
+<div class="section-head">
+<div class="section-icon">📡</div>
+<h2>ملحقات الستلايت</h2>
+</div>
 
-    <div class="product">
-      <img src="https://i.ibb.co/gZH1NqGp/file-00000000bba4820a8f4080548cbad564.png" alt="طبق 85">
-      <span class="product-name">طبق 85</span>
-      <span class="product-price">17,000 د.ع</span>
-      <span class="product-note">وزن ثقيل</span>
-    </div>
+<div class="products">
 
-    <div class="product">
-      <img src="https://i.ibb.co/bjLw8mr0/file-000000003d18820aa76be89a4e07d849.png" alt="لاقط ليزري">
-      <span class="product-name">لاقط ليزري</span>
-      <span class="product-price">7,000 د.ع</span>
-      <span class="product-note">برتقالي أصلي</span>
-    </div>
+<div class="product">
+<img src="https://i.ibb.co/gZH1NqGp/file-00000000bba4820a8f4080548cbad564.png" alt="طبق 85">
+<span class="product-name">طبق 85</span>
+<span class="product-price">17,000 د.ع</span>
+<span class="product-note">وزن ثقيل</span>
+</div>
 
-    <div class="product">
-      <img src="https://i.ibb.co/4npGBJr9/file-000000009284820aba0033c81af1e09b.png" alt="رسيفر">
-      <span class="product-name">رسيفر دش</span>
-      <span class="product-price">16,000 د.ع</span>
-      <span class="product-note">مبرمج عربي</span>
-    </div>
+<div class="product">
+<img src="https://i.ibb.co/bjLw8mr0/file-000000003d18820aa76be89a4e07d849.png" alt="لاقط ليزري">
+<span class="product-name">لاقط ليزري</span>
+<span class="product-price">7,000 د.ع</span>
+<span class="product-note">برتقالي أصلي</span>
+</div>
 
-    <div class="product">
-      <img src="https://i.ibb.co/r2J0Jmm8/file-0000000026b08210ae1b915f60b95919.png" alt="أولمبي">
-      <span class="product-name">أولمبي</span>
-      <span class="product-price">متوفر</span>
-      <span class="product-note">حسب الطلب</span>
-    </div>
+<div class="product">
+<img src="https://i.ibb.co/4npGBJr9/file-000000009284820aba0033c81af1e09b.png" alt="رسيفر">
+<span class="product-name">رسيفر دش</span>
+<span class="product-price">16,000 د.ع</span>
+<span class="product-note">مبرمج عربي</span>
+</div>
 
-    <div class="product">
-      <img src="https://i.ibb.co/HfwFwsw3/file-000000005fa88210b28e824f47de6973.png" alt="قاعدة شاشة">
-      <span class="product-name">قاعدة شاشة</span>
-      <span class="product-price">متوفرة</span>
-      <span class="product-note">حسب الطلب</span>
-    </div>
+<div class="product">
+<img src="https://i.ibb.co/r2J0Jmm8/file-0000000026b08210ae1b915f60b95919.png" alt="أولمبي">
+<span class="product-name">أولمبي</span>
+<span class="product-price">متوفر</span>
+<span class="product-note">حسب الطلب</span>
+</div>
 
-  </div>
+<div class="product">
+<img src="https://i.ibb.co/HfwFwsw3/file-000000005fa88210b28e824f47de6973.png" alt="قاعدة شاشة">
+<span class="product-name">قاعدة شاشة</span>
+<span class="product-price">متوفرة</span>
+<span class="product-note">حسب الطلب</span>
+</div>
+
+</div>
 </section>
 
 <footer class="footer">
-  <p>سرعة في التنفيذ · جودة عالية · خدمة موثوقة</p>
-  <p style="margin-top:8px">جميع الحقوق محفوظة © <b>HDMosul 2026</b></p>
+<p>سرعة في التنفيذ · جودة عالية · خدمة موثوقة</p>
+<p>جميع الحقوق محفوظة © <b>HDMosul 2026</b></p>
 </footer>
 
 </div>
 
 <script>
-(function(){
-  const phone='9647766780579';
-  const message='السلام عليكم ورحمة الله وبركاته\n\nأرغب بالاستفسار عن خدماتكم.';
-  document.getElementById('waBtn').href=
-    'https://wa.me/'+phone+'?text='+encodeURIComponent(message);
-})();
+const phone='9647766780579';
+const message='السلام عليكم ورحمة الله وبركاته\n\nأرغب بالاستفسار عن خدماتكم.';
+document.getElementById('waBtn').href=
+'https://wa.me/'+phone+'?text='+encodeURIComponent(message);
 </script>
 
 </body>
